@@ -1,15 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
-import { SITE } from "@/lib/site";
+import { SITE, waLink } from "@/lib/site";
 
 const NAV = [
   { href: "/", label: "Beranda" },
   { href: "/program", label: "Program" },
+  { href: "/jadwal", label: "Jadwal dan Pendaftaran" },
   { href: "/event", label: "Event" },
   { href: "/promo", label: "Promo" },
   { href: "/artikel", label: "Artikel" },
   { href: "/kerjasama", label: "Kerjasama" },
-  { href: "/orang-tua", label: "Portal Orang Tua" },
 ];
 
 export default function Footer() {
@@ -33,9 +33,13 @@ export default function Footer() {
                 <p className="text-xs text-cream-200">{SITE.tagline}</p>
               </div>
             </div>
-            <p className="mt-4 text-sm text-cream-200">
-              Pusat perkembangan & pembelajaran awal untuk anak usia 6 bulan-6
-              tahun di {SITE.city}.
+            <p className="mt-4 text-sm leading-relaxed text-cream-200">
+              Pusat pendampingan perkembangan anak usia 6 bulan sampai 6
+              tahun di {SITE.city}, berbentuk kelas stimulasi terstruktur
+              berbasis play based learning.
+            </p>
+            <p className="mt-3 font-display text-sm italic text-mustard-300">
+              {SITE.motto}
             </p>
           </div>
           <nav aria-label="Navigasi">
@@ -59,12 +63,14 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-cream-200">
               <li>
                 <a
-                  href={`https://wa.me/${SITE.waAdmin}`}
+                  href={waLink(
+                    "Halo admin Ziel Kids Club, saya ingin bertanya tentang program."
+                  )}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-mustard-300"
                 >
-                  WhatsApp Admin
+                  WhatsApp Admin {SITE.waDisplay}
                 </a>
               </li>
               <li>
@@ -77,7 +83,7 @@ export default function Footer() {
                   Threads @zielkidsclub
                 </a>
               </li>
-              <li>{SITE.city}, Indonesia</li>
+              <li className="leading-relaxed">{SITE.address}</li>
             </ul>
           </div>
           <div>
@@ -85,16 +91,37 @@ export default function Footer() {
               Program
             </p>
             <ul className="mt-3 space-y-2 text-sm text-cream-200">
-              <li>Trial Class</li>
-              <li>Regular Class</li>
-              <li>Pop Up Class / Playdate</li>
-              <li>Kelas Privat</li>
+              <li>
+                <Link href="/program" className="hover:text-mustard-300">
+                  Trial Class
+                </Link>
+              </li>
+              <li>
+                <Link href="/program" className="hover:text-mustard-300">
+                  Foundation
+                </Link>
+              </li>
+              <li>
+                <Link href="/program" className="hover:text-mustard-300">
+                  Growth
+                </Link>
+              </li>
+              <li>
+                <Link href="/program" className="hover:text-mustard-300">
+                  Advanced
+                </Link>
+              </li>
+              <li>
+                <Link href="/program" className="hover:text-mustard-300">
+                  Signature
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-cream-100/15 pt-6 text-xs text-cream-200 md:flex-row md:items-center">
           <p>
-            © 2026 Ziel Kids Club - bagian dari {SITE.yayasan}.
+            © 2026 Ziel Kids Club, bagian dari {SITE.yayasan}.
           </p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Link href="/kebijakan-privasi" className="underline hover:text-mustard-300">
@@ -103,17 +130,6 @@ export default function Footer() {
             <Link href="/syarat-ketentuan" className="underline hover:text-mustard-300">
               Syarat &amp; Ketentuan
             </Link>
-            <span className="hidden md:inline">·</span>
-            <span>
-              Internal:{" "}
-              <Link href="/guru" className="underline hover:text-mustard-300">
-                Portal Guru
-              </Link>{" "}
-              ·{" "}
-              <Link href="/owner" className="underline hover:text-mustard-300">
-                Portal Owner
-              </Link>
-            </span>
           </p>
         </div>
       </div>

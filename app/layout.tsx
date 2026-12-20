@@ -19,16 +19,19 @@ const nunitoSans = Nunito_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ziel Kids Club - Child Development & Early Learning Center Malang",
+    default: "Kelas Stimulasi Anak Malang | Ziel Kids Club",
     template: "%s | Ziel Kids Club",
   },
   description:
-    "Ziel Kids Club adalah pusat perkembangan & pembelajaran awal untuk anak usia 6 bulan-6 tahun di Malang. Daftar trial class, regular class, pop up class, dan event parenting.",
+    "Kelas stimulasi anak di Malang untuk usia 6 bulan sampai 6 tahun. Ziel Kids Club, Child Development Center berbasis play based learning. Mulai dari Trial Class.",
   metadataBase: new URL("https://zielkidsclub.com"),
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Ziel Kids Club",
+    title: "Kelas Stimulasi Anak Malang | Ziel Kids Club",
+    url: "https://zielkidsclub.com/",
+    siteName: "Ziel Kids Club",
     description:
-      "Pusat perkembangan & pembelajaran awal untuk anak usia 6 bulan-6 tahun di Malang.",
+      "Pusat pendampingan perkembangan anak usia 6 bulan sampai 6 tahun di Malang, berbentuk kelas stimulasi terstruktur berbasis play based learning. Understanding Children. Strengthening Families.",
     type: "website",
     locale: "id_ID",
     images: [
@@ -36,15 +39,15 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Ziel Kids Club - Child Development & Early Learning Center Malang",
+        alt: "Ziel Kids Club - Child Development Center Malang",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ziel Kids Club",
+    title: "Kelas Stimulasi Anak Malang | Ziel Kids Club",
     description:
-      "Pusat perkembangan & pembelajaran awal untuk anak usia 6 bulan-6 tahun di Malang.",
+      "Kelas stimulasi anak di Malang untuk usia 6 bulan sampai 6 tahun, berbasis play based learning dan pemetaan 9 Aspek Perkembangan.",
     images: ["/og-image.jpg"],
   },
 };

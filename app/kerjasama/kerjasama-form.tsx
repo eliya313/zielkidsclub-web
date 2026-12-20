@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { SectionHeading, CtaButton, Badge, EmptyState } from "@/components/ui";
+import { SectionHeading, CtaButton, Badge } from "@/components/ui";
 import { SITE, waLink } from "@/lib/site";
-import { submitPartnership } from "@/lib/api";
 
 interface PartnershipKind {
   id: string;
@@ -218,8 +217,6 @@ export default function KerjasamaForm() {
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>(
     {},
   );
-  const [sending, setSending] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<SubmittedState | null>(null);
 
   function scrollToForm() {
@@ -265,27 +262,15 @@ export default function KerjasamaForm() {
       document.getElementById(`field-${firstInvalid}`)?.focus();
       return;
     }
-    setSending(true);
-    setSubmitError(null);
-    try {
-      await submitPartnership({
-        name: form.name.trim(),
-        institution: form.institution.trim(),
-        kind: form.kind,
-        phone: form.phone.trim(),
-        message: form.message.trim(),
-      });
-      const kindLabel =
-        KINDS.find((k) => k.id === form.kind)?.label ?? form.kind;
-      setSubmitted({ ...form, kindLabel });
-      scrollToForm();
-    } catch {
-      setSubmitError(
-        "Pengajuan belum bisa dikirim saat ini. Silakan coba lagi beberapa saat lagi.",
-      );
-    } finally {
-      setSending(false);
-    }
+    // Pengajuan kerjasama dikirim lewat WhatsApp admin, bukan disimpan
+    // di situs ini. Formulir menyusun pesannya, pengirim menekan kirim
+    // di WhatsApp.
+    const kindLabel =
+      KINDS.find((k) => k.id === form.kind)?.label ?? form.kind;
+    const pesan = `Halo Admin Ziel Kids Club, saya ${form.name.trim()} dari ${form.institution.trim()} ingin mengajukan ${kindLabel}. ${form.message.trim()} Kontak: ${form.phone.trim()}`;
+    setSubmitted({ ...form, kindLabel });
+    scrollToForm();
+    window.open(waLink(pesan), "_blank", "noopener,noreferrer");
   }
 
   const cardCtaClasses =
@@ -378,10 +363,11 @@ export default function KerjasamaForm() {
                 sudah siap dikirim
               </h2>
               <p className="mx-auto mt-3 max-w-[60ch] text-sm leading-relaxed text-bark-700">
-                Terima kasih, {submitted.name}. Tim kami akan menindaklanjuti
-                pengajuan Anda melalui WhatsApp ke nomor {submitted.phone}.
-                Untuk mempercepat proses, silakan kirim pengajuan ini langsung
-                ke admin kami.
+                Terima kasih, {submitted.name}. Pesan pengajuan sudah kami
+                siapkan dan WhatsApp admin terbuka di tab baru. Pengajuan
+                baru terkirim setelah Bapak/Ibu menekan tombol kirim di
+                WhatsApp. Bila tab tidak terbuka, gunakan tombol di bawah
+                ini.
               </p>
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <CtaButton
@@ -403,7 +389,6 @@ export default function KerjasamaForm() {
                     setForm(INITIAL_FORM);
                     setErrors({});
                     setTouched({});
-                    setSubmitError(null);
                   }}
                   className="inline-flex items-center justify-center rounded-full border-2 border-bark-700 px-6 py-3 text-sm font-bold text-bark-800 transition-all hover:-translate-y-[1px] hover:bg-bark-700 hover:text-cream-50 focus:outline-none focus:ring-2 focus:ring-terracotta-400 focus:ring-offset-2 focus:ring-offset-cream-100 active:translate-y-[1px] active:scale-[0.98]"
                 >
@@ -586,20 +571,12 @@ export default function KerjasamaForm() {
                   )}
                 </div>
 
-                {submitError && (
-                  <EmptyState
-                    title="Pengajuan belum terkirim"
-                    hint={submitError}
-                  />
-                )}
-
                 <div className="pt-2">
                   <button
                     type="submit"
-                    disabled={sending}
                     className="inline-flex w-full items-center justify-center rounded-full bg-terracotta-500 px-6 py-3.5 text-sm font-bold text-white transition-all hover:-translate-y-[1px] hover:bg-terracotta-600 focus:outline-none focus:ring-2 focus:ring-terracotta-400 focus:ring-offset-2 focus:ring-offset-cream-100 active:translate-y-[1px] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
                   >
-                    {sending ? "Mengirim..." : "Kirim Pengajuan"}
+                    Kirim Pengajuan via WhatsApp
                   </button>
                   <p className="mt-3 text-center text-xs leading-relaxed text-bark-700">
                     Dengan mengirim formulir ini, data Anda digunakan hanya

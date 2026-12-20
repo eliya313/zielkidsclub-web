@@ -6,14 +6,17 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { SITE, waLink } from "@/lib/site";
 
+// Portal orang tua/guru/owner belum ditautkan di navigasi publik selama
+// backend (Supabase) belum aktif kembali. Tambahkan lagi setelah portal
+// benar-benar berfungsi dengan akun asli.
 const NAV = [
   { href: "/", label: "Beranda" },
   { href: "/program", label: "Program" },
+  { href: "/jadwal", label: "Jadwal" },
   { href: "/event", label: "Event" },
   { href: "/promo", label: "Promo" },
   { href: "/artikel", label: "Artikel" },
   { href: "/kerjasama", label: "Kerjasama" },
-  { href: "/orang-tua", label: "Portal Orang Tua" },
 ];
 
 export default function Header() {

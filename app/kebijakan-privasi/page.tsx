@@ -11,8 +11,14 @@ const SECTIONS = [
   {
     title: "Data yang kami kumpulkan",
     body: [
-      "Saat Anda mendaftar trial class, kelas, event, atau menghubungi kami lewat WhatsApp, kami mencatat data yang Anda berikan secara sukarela: nama anak, tanggal lahir anak, nama orang tua, nomor telepon/WhatsApp, dan catatan tambahan yang Anda tulis di formulir.",
-      "Kami tidak mengumpulkan data selain yang Anda berikan sendiri, dan tidak menggunakan pelacak iklan pihak ketiga di situs ini.",
+      "Saat Bapak/Ibu berkonsultasi, mendaftar Trial Class, program, atau event, dan menghubungi kami lewat WhatsApp, kami mencatat data yang diberikan secara sukarela: nama anak, tanggal lahir anak, nama orang tua, nomor telepon/WhatsApp, dan catatan tambahan mengenai kebutuhan anak.",
+      "Kami tidak mengumpulkan data selain yang Bapak/Ibu berikan sendiri, dan tidak menggunakan pelacak iklan pihak ketiga di situs ini.",
+    ],
+  },
+  {
+    title: "Data, foto, dan dokumentasi anak",
+    body: [
+      "Sesuai Ketentuan Layanan Ziel Kids Club, data, foto, dan dokumentasi kegiatan anak hanya digunakan seizin orang tua. Hasil pemetaan kebutuhan perkembangan dan laporan anak bersifat rahasia dan hanya dibagikan kepada orang tua atau wali anak yang bersangkutan.",
     ],
   },
   {
@@ -58,8 +64,9 @@ export default function KebijakanPrivasi() {
           Kebijakan Privasi
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-bark-700">
-          Terakhir diperbarui: Oktober 2026. Kebijakan ini menjelaskan bagaimana{" "}
-          {SITE.name} ({SITE.yayasan}) mengelola data pribadi Anda.
+          Terakhir diperbarui: Desember 2026. Kebijakan ini menjelaskan
+          bagaimana {SITE.name} ({SITE.yayasan}) mengelola data pribadi
+          Bapak/Ibu dan anak.
         </p>
         <div className="mt-10 space-y-8">
           {SECTIONS.map((s) => (
