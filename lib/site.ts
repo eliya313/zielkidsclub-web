@@ -240,3 +240,37 @@ export const OBSERVATION_DOMAINS = [
   { key: "executive_function", label: "Executive Function" },
   { key: "adaptive", label: "Adaptive Behavior" },
 ] as const;
+
+/**
+ * Ulasan Google asli dari listing "Ziel Kids Club - kelas stimulasi anak"
+ * di Google Maps, dikutip verbatim. Diambil 20 Desember 2026:
+ * rating 5,0 dari 55 ulasan, seluruhnya bintang 5.
+ * Perbarui berkala dari listing aslinya; jangan mengubah kata-kata pengulas.
+ */
+export const GOOGLE_REVIEWS = {
+  rating: "5,0",
+  total: 55,
+  url: "https://www.google.com/maps/place/Ziel+Kids+Club+-+kelas+stimulasi+anak/@-7.9150992,112.6446332,17z/data=!4m8!3m7!1s0x2dd62bb0bb8b1f09:0xd45c3ced9785229c!8m2!3d-7.9150992!4d112.6446332!9m1!1b1!16s%2Fg%2F11mkbggqqm",
+  items: [
+    {
+      name: "Fitri Prity",
+      when: "3 bulan lalu",
+      text: "Tempatnya nyaman, bersih, dan tertata dengan baik. Fasilitasnya juga sangat mendukung aktivitas anak, sehingga membuat anak-anak betah. Yang paling penting, suasananya terasa hangat dan aman untuk bermain serta belajar. Terima kasih sudah memberikan pengalaman yang menyenangkan untuk anak kami, semoga semakin sukses kedepannya 🥰",
+    },
+    {
+      name: "Rahmad Wibowo",
+      when: "sebulan lalu",
+      text: "Sudah beberapa kali ikut pop up classnya ziel membuat anak jadi semakin berani berinteraksi dengan teman-teman sebayanya. Kegiatan selalu seru dan penuh makna.",
+    },
+    {
+      name: "Jelita Virliana",
+      when: "5 bulan lalu",
+      text: "Baby class yg nyaman sejauh ini dari tempat lain yg pernah ku coba. Anak saya menunjukan perkembangan yg baik, terimakasih ziel 🥰",
+    },
+    {
+      name: "lavica vioveta",
+      when: "3 bulan lalu",
+      text: "baru cobain popup class nya kemarin, tertarik join ziel kids club karena temanya color & natural. Kegiatan seruseru, miss nya ramah, tempat nyaman ✨",
+    },
+  ],
+} as const;

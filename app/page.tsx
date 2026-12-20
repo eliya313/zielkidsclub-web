@@ -10,6 +10,7 @@ import {
   ASPEK_PERKEMBANGAN,
   PROGRAM_PAKET,
   TRIAL_PRICE,
+  GOOGLE_REVIEWS,
 } from "@/lib/site";
 import { getArticles } from "@/lib/api";
 import JsonLd from "@/components/JsonLd";
@@ -451,6 +452,56 @@ export default async function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+
+      {/* 5b. KATA ORANG TUA (ulasan Google asli) */}
+      <section className="texture-paper bg-cream-50 py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionHeading
+            align="left"
+            title="Kata Orang Tua"
+            subtitle={`Di Google Maps, Ziel Kids Club dinilai ${GOOGLE_REVIEWS.rating} dari ${GOOGLE_REVIEWS.total} ulasan orang tua, seluruhnya bintang lima. Berikut sebagian di antaranya, dikutip apa adanya.`}
+          />
+          <figure className="reveal mt-10 max-w-3xl">
+            <blockquote className="font-display text-2xl font-medium leading-snug text-bark-900 md:text-[1.75rem]">
+              &ldquo;{GOOGLE_REVIEWS.items[0].text}&rdquo;
+            </blockquote>
+            <figcaption className="mt-4 text-sm text-bark-700">
+              <span className="font-bold text-bark-900">
+                {GOOGLE_REVIEWS.items[0].name}
+              </span>
+              {" · Ulasan Google · "}
+              {GOOGLE_REVIEWS.items[0].when}
+            </figcaption>
+          </figure>
+          <div className="mt-10 grid grid-cols-1 gap-x-12 md:grid-cols-3">
+            {GOOGLE_REVIEWS.items.slice(1).map((r) => (
+              <figure
+                key={r.name}
+                className="reveal border-t border-bark-500/20 py-6"
+              >
+                <blockquote className="text-[0.95rem] leading-relaxed text-bark-800">
+                  &ldquo;{r.text}&rdquo;
+                </blockquote>
+                <figcaption className="mt-3 text-sm text-bark-700">
+                  <span className="font-bold text-bark-900">{r.name}</span>
+                  {" · Ulasan Google · "}
+                  {r.when}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <a
+            href={GOOGLE_REVIEWS.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-terracotta-600 transition hover:text-terracotta-500"
+          >
+            Baca semua {GOOGLE_REVIEWS.total} ulasan di Google Maps
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </section>
 
